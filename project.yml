@@ -1,0 +1,29 @@
+# 备用方案：如果你不想用我手写的 .xcodeproj（万一新版 Xcode 打不开）
+# 装一下 XcodeGen（brew install xcodegen），在这个目录里执行：
+#   xcodegen generate
+# 会重新生成 WebFullScreen.xcodeproj
+
+name: WebFullScreen
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "12.0"
+  createIntermediateGroups: true
+
+targets:
+  WebFullScreen:
+    type: application
+    platform: iOS
+    sources:
+      - path: WebFullScreen
+    settings:
+      base:
+        INFOPLIST_FILE: WebFullScreen/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.webfullscreen
+        PRODUCT_NAME: WebFullScreen
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO

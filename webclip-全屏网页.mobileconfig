@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>全屏网页</string>
+			<key>PayloadDescription</key>
+			<string>桌面图标，点开全屏显示网页</string>
+			<key>PayloadDisplayName</key>
+			<string>全屏网页</string>
+			<key>PayloadIdentifier</key>
+			<string>com.local.webclip.payload</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>A1B2C3D4-0000-4000-8000-000000000001</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>URL</key>
+			<string>https://www.example.com</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>生成一个全屏网页图标（无需签名、无需 Mac）</string>
+	<key>PayloadDisplayName</key>
+	<string>全屏网页</string>
+	<key>PayloadIdentifier</key>
+	<string>com.local.webclip.profile</string>
+	<key>PayloadOrganization</key>
+	<string>Local</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>A1B2C3D4-0000-4000-8000-000000000002</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
