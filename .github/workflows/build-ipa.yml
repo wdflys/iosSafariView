@@ -1,0 +1,28 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+
+      - name: 看看云 Mac 上的 Xcode 版本
+        run: xcodebuild -version
+
+      - name: 编译并打成未签名 ipa
+        run: |
+          chmod +x build_ipa.sh
+          ./build_ipa.sh
+
+      - name: 上传 ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebFullScreen-unsigned-ipa
+          path: WebFullScreen-unsigned.ipa
+          if-no-files-found: error
