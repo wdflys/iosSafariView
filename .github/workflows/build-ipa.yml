@@ -7,13 +7,23 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: 取代码
         uses: actions/checkout@v4
 
-      - name: 看看云 Mac 上的 Xcode 版本
-        run: xcodebuild -version
+      - name: 选一个还能编 iOS 12 的 Xcode
+        run: |
+          for v in 16.4 16.2 16.1 16.0 15.4; do
+            if [ -d "/Applications/Xcode_${v}.app" ]; then
+              sudo xcode-select -s "/Applications/Xcode_${v}.app"
+              break
+            fi
+          done
+          echo "=== 当前 Xcode ==="
+          xcodebuild -version
+          echo "=== 机器上装了哪些 Xcode ==="
+          ls /Applications | grep -i xcode || true
 
       - name: 编译并打成未签名 ipa
         run: |
